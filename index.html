@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gym Test">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#111412">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png">
+<title>Gym Test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111412;color:#ece9e1;font:17px/1.4 -apple-system,system-ui,sans-serif;-webkit-text-size-adjust:100%}
+main{max-width:480px;margin:auto;padding:calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 32px)}
+h1{font-size:22px;margin:0 0 12px}h2{font-size:17px;margin:28px 0 8px}
+button{font:inherit;color:inherit;background:#232824;border:1px solid #3b423c;border-radius:12px;min-height:52px;padding:0 16px;touch-action:manipulation}
+button:active{background:#343b35}.go{width:100%;min-height:72px;background:#e0a33a;border-color:#e0a33a;color:#17130a;font-weight:700;font-size:20px}
+.go:active{background:#c78d2a}.row{display:flex;align-items:center;justify-content:space-between;margin:10px 0}.row b{font-size:32px;font-variant-numeric:tabular-nums}
+.row button{width:64px;font-size:26px;padding:0}ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #2b312c}
+.ok{color:#8fd19a}.no{color:#f0a08c}.wait{color:#b8b5ac}.two{display:flex;gap:10px;flex-wrap:wrap}.two button{flex:1 1 140px}p{color:#b8b5ac;margin:8px 0}
+</style></head><body><main>
+<h1>Gym Test</h1>
+<ul id="checks" aria-live="polite"></ul>
+<h2>Log a set</h2>
+<div class="row"><button id="wm" aria-label="Less weight">−</button><b id="w">135 lb</b><button id="wp" aria-label="More weight">+</button></div>
+<div class="row"><button id="rm" aria-label="Fewer reps">−</button><b id="r">8 reps</b><button id="rp" aria-label="More reps">+</button></div>
+<button class="go" id="log">Log set</button>
+<p id="msg" role="status"></p>
+<h2>Saved sets: <span id="n">0</span></h2><ul id="sets"></ul>
+<h2>Other checks</h2>
+<div class="two"><button id="wake">Keep screen on</button><button id="health">Send weight to Health</button><button id="backup">Save backup</button></div>
+<p>The Health button needs a Shortcut named "Gym Test Weight". It sends the number 168.</p>
+</main><script src="app.js"></script></body></html>
