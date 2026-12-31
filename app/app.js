@@ -658,7 +658,7 @@ function when(s) {
 // today = the app's day number. Returns {day, hours, deep, rem, rhr} or {ask}
 function parse(text, today) {
   const span = []; let rhr = null, seen = 0;
-  for (const row of String(text || '').split(/\r?\n/)) {
+  for (const row of String(text || '').replace(/(in bed|asleep[^|\r\n]{0,20}|core|deep|rem|awake|light|unspecified|resting[a-z ]{0,12})\s*\|/gi, '\n$1|').split(/[\r\n\u2028\u2029]+/)) {
     const c = row.split('|').map(x => x.trim()); if (/^resting/i.test(c[0])) { const v = parseFloat(c[1]); if (v >= 25 && v <= 130) rhr = Math.round(v); continue; }
     if (c.length < 3) continue; const a = when(c[1]), b = when(c[2]); if (a == null || b == null) continue; seen++;
     if (!/^(asleep|core|deep|rem|light|unspecified)/i.test(c[0]) || b <= a || b - a > 960) continue; span.push([a, b, c[0].toLowerCase()]);
@@ -669,7 +669,7 @@ function parse(text, today) {
   const nights = []; let end = -Infinity; for (const x of near) { if (x[0] - end > 180) nights.push([]); nights[nights.length - 1].push(x); end = Math.max(end, x[1]); }
   const mine = nights.filter(n => Math.floor(Math.max(...n.map(x => x[1])) / 1440) === today).sort((a, b) => union(b) - union(a))[0]; // the longest sleep that ended today, not a nap
   if (!mine) return { ask: 'That sleep is not from last night. Open Garmin Connect so it syncs, then run the shortcut again.' };
-  const r = x => Math.round(x / 6) / 10, of = w => mine.filter(x => x[2].startsWith(w));
+  const r = x => Math.round(x / 0.6) / 100, of = w => mine.filter(x => x[2].startsWith(w));
   return { day: today, hours: r(union(mine)), deep: r(union(of('deep'))), rem: r(union(of('rem'))), rhr };
 }
 const usual = (log, day, k) => { const v = log.filter(x => x.day < day && x.day >= day - CFG.window && Number.isFinite(x[k])).map(x => x[k]); return v.length >= CFG.nights ? mean(v) : null; };
